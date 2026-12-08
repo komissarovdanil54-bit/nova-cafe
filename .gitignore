@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Build output
+/dist/
+/dist-ssr/
+/coverage/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Local and editor settings
+*.local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local package manager credentials/settings
+.npmrc
+
+# Deployment tool state
+.vercel/
+.netlify/
