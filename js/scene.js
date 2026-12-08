@@ -154,6 +154,7 @@ export function initScene() {
   let isBrandCup = true
   let baseScale = 0.91
   let scaleIn = 1
+  let requestRender = () => {}
   const setDrink = (drinkId, immediateDecor = false) => {
     if (!DRINK_IDS.includes(drinkId)) return false
     if (drinkId === activeDrink && model && !isBrandCup) {
@@ -181,6 +182,7 @@ export function initScene() {
     scaleIn = 0.91
     const modelName = drinkId === 'cake' ? 'пирожного дня' : drinkId === 'berrySmoothie' ? 'ягодного смузи' : getDrinkLabel(drinkId).toLocaleLowerCase('ru-RU')
     renderer.domElement.setAttribute('aria-label', 'Интерактивная 3D-модель: ' + modelName)
+    requestRender()
     return true
   }
   const showBrandCup = () => {
@@ -191,6 +193,7 @@ export function initScene() {
     setDecor('flatWhite', true)
     host.classList.remove('cup-stage--cake', 'cup-stage--smoothie')
     renderer.domElement.setAttribute('aria-label', 'Интерактивная 3D-модель: фирменная чашка NOVA')
+    requestRender()
     return true
   }
   setDecor('flatWhite', true)
@@ -207,6 +210,7 @@ export function initScene() {
     drag.lastX = event.clientX
     drag.lastY = event.clientY
     host.setPointerCapture?.(event.pointerId)
+    requestRender()
   }
   const onPointerMove = (event) => {
     const rect = host.getBoundingClientRect()
@@ -218,13 +222,18 @@ export function initScene() {
       drag.lastX = event.clientX
       drag.lastY = event.clientY
     }
+    requestRender()
   }
-  const onPointerUp = () => { drag.active = false }
+  const onPointerUp = () => {
+    drag.active = false
+    requestRender()
+  }
   const onPointerLeave = () => {
     pointer.x = 0
     pointer.y = 0
     drag.yaw = 0
     drag.pitch = 0
+    requestRender()
   }
   host.addEventListener('pointerdown', onPointerDown)
   host.addEventListener('pointermove', onPointerMove, { passive: true })
@@ -246,6 +255,7 @@ export function initScene() {
     camera.bottom = -viewHeight * 0.5
     camera.updateProjectionMatrix()
     renderer.setSize(width, height, false)
+    requestRender()
   }
   const resizeObserver = new ResizeObserver(resize)
   resizeObserver.observe(host)
@@ -261,10 +271,17 @@ export function initScene() {
     frameId = 0
     if (!isInView || document.hidden) return
     const time = timer.update().getElapsed()
-    currentPointer.x += (pointer.x - currentPointer.x) * 0.15
-    currentPointer.y += (pointer.y - currentPointer.y) * 0.15
-    currentDrag.yaw += (drag.yaw - currentDrag.yaw) * 0.11
-    currentDrag.pitch += (drag.pitch - currentDrag.pitch) * 0.11
+    if (reduceMotion) {
+      currentPointer.x = pointer.x
+      currentPointer.y = pointer.y
+      currentDrag.yaw = drag.yaw
+      currentDrag.pitch = drag.pitch
+    } else {
+      currentPointer.x += (pointer.x - currentPointer.x) * 0.15
+      currentPointer.y += (pointer.y - currentPointer.y) * 0.15
+      currentDrag.yaw += (drag.yaw - currentDrag.yaw) * 0.11
+      currentDrag.pitch += (drag.pitch - currentDrag.pitch) * 0.11
+    }
     const activeRoot = isBrandCup ? brandRoot : modelRoot
     const activeModel = isBrandCup ? brandCup : model
     activeRoot.rotation.y = -scrollProgress * 0.12
@@ -290,12 +307,15 @@ export function initScene() {
       }
     }
     renderer.render(scene, camera)
-    frameId = window.requestAnimationFrame(render)
+    if (!reduceMotion) frameId = window.requestAnimationFrame(render)
+  }
+  requestRender = () => {
+    if (isInView && !document.hidden && !frameId) frameId = window.requestAnimationFrame(render)
   }
   const syncRenderLoop = () => {
     const shouldRender = isInView && !document.hidden
     host.classList.toggle('is-rendering', shouldRender)
-    if (shouldRender && !frameId) frameId = window.requestAnimationFrame(render)
+    if (shouldRender) requestRender()
     else if (!shouldRender && frameId) {
       window.cancelAnimationFrame(frameId)
       frameId = 0

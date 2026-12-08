@@ -1,10 +1,14 @@
 import '../css/style.css'
 
 document.addEventListener('DOMContentLoaded', () => {
+  const year = document.querySelector('[data-current-year]')
+  if (year) year.textContent = String(new Date().getFullYear())
+
   const sceneReady = import('./scene.js')
     .then(({ initScene }) => initScene())
     .catch((error) => {
       console.error('Не удалось загрузить 3D-сцену:', error)
+      document.querySelector('#cup-stage')?.classList.add('cup-stage--fallback')
       return null
     })
   Promise.all([sceneReady, import('./animations.js')])

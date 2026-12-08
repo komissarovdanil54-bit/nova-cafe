@@ -448,3 +448,147 @@ body{background:radial-gradient(ellipse at 18% 22%,rgba(213,204,167,.13),transpa
 .cup-stage--fallback .cup-fallback{transform:scale(1.13)}
 .hero-art__label{top:8%}
 @media(max-width:640px){.hero-art__label{top:10%}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+.menu-note{align-items:center;flex-wrap:wrap;line-height:1.6}
+.menu-card h3{font-size:clamp(17px,1.8vw,22px);letter-spacing:-.02em}
+.menu-card__bottom strong{align-self:flex-end;padding:5px 8px;border-radius:999px;background:rgba(216,244,106,.24);font-variant-numeric:tabular-nums}
+.footer__credit{font-size:9px;letter-spacing:.04em;color:rgba(243,240,229,.7)}
+.visit-card__details strong{max-width:100%;line-height:1.55}
+@media(max-width:900px){.footer{gap:20px}.footer__credit{max-width:250px;text-align:center}}
+@media(max-width:640px){.announcement{font-size:7px}.announcement__left{gap:10px}.announcement__tagline{max-width:130px;line-height:1.3}.menu-toggle{width:44px;height:44px}.menu-card__bottom strong{justify-self:start}.offers__arrows button{width:42px;height:42px}.drink-viewer__close{width:42px;height:42px}.footer{align-items:flex-start!important;gap:14px!important;flex-wrap:wrap}.footer>span{display:block}.footer__credit{max-width:155px;text-align:left;font-size:7px;line-height:1.5}.footer>span:last-child{font-size:6px;line-height:1.5}}
+
+/* NOVA coffee palette and editorial product photography */
+:root{--forest:#2C211B;--forest-2:#6B4F38;--cream:#FAF7F2;--paper:#FAF7F2;--lime:#C49669;--ink:#2C211B;--muted:#75675C;--line:rgba(44,33,27,.16);scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#FAF7F2 0%,#E7DDD2 34%,#FAF7F2 55%,#2C211B 74%,#E7DDD2 91%,#FAF7F2 100%);color:var(--ink)}
+.announcement{background:#C49669;color:#2C211B}
+.studio-signature,.studio-signature__mark,.studio-signature__word,.studio-signature__word small{color:#6B4F38}
+.site-header{background:rgba(250,247,242,.96);border-color:rgba(44,33,27,.12)}
+.brand__word>span{color:#C49669}
+.main-nav a:hover,.text-link--dark:hover{color:#9A6E48}
+.hero{background:linear-gradient(112deg,#FAF7F2 2%,#F2E9DF 56%,#E7DDD2 100%);color:#2C211B}
+.hero:after{background:radial-gradient(ellipse at 74% 48%,rgba(196,150,105,.18),transparent 42%),linear-gradient(110deg,transparent 58%,rgba(107,79,56,.04))}
+.hero h1,.hero h1 em{color:#2C211B}.hero h1 em{color:#9A6E48}
+.hero .eyebrow,.hero__lead,.hero__foot,.scroll-note{color:rgba(44,33,27,.68)}
+.hero .eyebrow i{background:#C49669}.hero__lead{color:rgba(44,33,27,.68)}
+.hero__foot{color:rgba(44,33,27,.52)}.text-link{color:#6B4F38}.text-link b,.scroll-note b{color:#9A6E48}
+.hero-art{isolation:isolate}.hero-art__photo{position:absolute;z-index:0;inset:6%;width:88%;height:88%;object-fit:cover;border-radius:50%;opacity:.48;mix-blend-mode:multiply;filter:sepia(.22) saturate(.72) contrast(.96)}
+.hero-art__halo{z-index:1;background:radial-gradient(circle at 42% 36%,rgba(196,150,105,.16),rgba(107,79,56,.08) 36%,transparent 69%)}
+.hero-art__orbit{z-index:1;border-color:rgba(107,79,56,.22)}.hero-art__orbit--two{border-color:rgba(107,79,56,.13)}
+.cup-stage{z-index:2}.hero-art__label,.hero-art__index{z-index:3;color:rgba(44,33,27,.64)}.hero-art__index b{color:#9A6E48}
+.button--lime{background:#C49669;color:#2C211B}.button--lime:hover{background:#D2AA84}
+.ticker{background:#6B4F38;color:#FAF7F2}.ticker i{color:#C49669}
+.menu-section{background:linear-gradient(180deg,#FAF7F2 0%,#E7DDD2 70%,#D9C8B7 100%)}
+.menu-section .section-kicker{color:#75675C;border-color:rgba(44,33,27,.16)}
+.menu-heading>p{color:#75675C}.menu-card{background:#FAF7F2;border-color:rgba(44,33,27,.12);border-radius:3px;box-shadow:0 10px 24px rgba(44,33,27,.045)}
+.menu-card:hover{box-shadow:0 18px 34px rgba(44,33,27,.13)}
+.menu-card__top,.menu-card__top span{color:#75675C}.menu-card h3{color:#2C211B}.menu-card__bottom p{color:#75675C}.menu-card__bottom strong{color:#6B4F38;background:rgba(196,150,105,.18)}
+.menu-art{height:clamp(150px,17vw,218px);background:#E7DDD2}
+.menu-art:before{inset:0;width:auto;height:auto;border:0;border-radius:0;background:linear-gradient(180deg,rgba(44,33,27,.02) 38%,rgba(44,33,27,.33) 100%);z-index:1}
+.menu-art:after{display:none}
+.menu-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.82) sepia(.08);transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .35s ease}
+.menu-card:hover .menu-art>img{transform:scale(1.055);filter:saturate(.94) sepia(.04)}
+.menu-art>i{display:none}.menu-art>b{z-index:2;color:#fff4e8;font-size:17px;text-shadow:0 1px 8px rgba(44,33,27,.6)}
+.menu-art--espresso,.menu-art--latte,.menu-art--season,.menu-art--bakery,.menu-art--matcha,.menu-art--cocoa,.menu-art--smoothie{background:#D6C8B8}
+.menu-select{color:#6B4F38}.menu-select:hover,.menu-select.is-selected{color:#9A6E48;border-color:#C49669}.menu-select span{color:#9A6E48}.menu-card:has(.menu-select.is-selected){outline-color:#C49669}
+.menu-note{color:#75675C}.menu-note b{color:#6B4F38}
+.offers{background:linear-gradient(180deg,#D9C8B7 0%,#E7DDD2 30%,#FAF7F2 100%)}
+.offers__heading .eyebrow,.offers__heading>p{color:#75675C}.offers__heading h2 em{color:#9A6E48}
+.offer--featured,.offer-card{color:#2C211B;background:radial-gradient(ellipse at 82% 48%,rgba(196,150,105,.24),transparent 42%),linear-gradient(125deg,#FAF7F2,#E7DDD2 66%,#D9C8B7);border:1px solid rgba(107,79,56,.18);box-shadow:0 24px 58px rgba(44,33,27,.1)}
+.offer--featured{background:radial-gradient(ellipse at 78% 45%,rgba(196,150,105,.24),transparent 40%),linear-gradient(125deg,#FAF7F2,#E7DDD2 58%,#D9C8B7)}
+.offer__eyebrow,.offer__foot,.offer-card__index{color:rgba(44,33,27,.62)}.offer__number,.offer__main h3,.offer-card h3{color:#2C211B}.offer__number span{color:#9A6E48}.offer__copy,.offer-card p{color:#6B4F38}.offer__stamp{border-color:rgba(107,79,56,.45);color:#6B4F38}
+.offer-card__tag{color:#9A6E48;border-color:rgba(107,79,56,.25)}.offer-card:before{background:radial-gradient(circle,rgba(196,150,105,.28),rgba(196,150,105,.03) 55%,transparent 72%)}
+.offer-card:after{border-color:rgba(107,79,56,.23);box-shadow:inset 0 -18px 34px rgba(196,150,105,.08),0 0 48px rgba(107,79,56,.08)}
+.offer-card--duo,.offer-card--loyalty,.offer-card--season{background:radial-gradient(ellipse at 80% 47%,rgba(196,150,105,.22),transparent 38%),linear-gradient(125deg,#FAF7F2,#E7DDD2 58%,#D9C8B7)}
+.offers__arrows button{border-color:rgba(107,79,56,.45);background:rgba(44,33,27,.88);color:#FAF7F2}.offers__arrows button:hover:not(:disabled){background:#C49669;color:#2C211B;border-color:#C49669}
+.story{background:linear-gradient(180deg,#FAF7F2 0%,#F5EFE8 72%,#E7DDD2 100%)}
+.section h2{color:#2C211B}.section h2 em{color:#9A6E48}
+.story__text p{color:#75675C}.story__text .story__intro,.story__stats strong{color:#2C211B}
+.story__stats>div>span{color:#75675C}.story__seal,.story__seal b{color:#9A6E48}
+.coffee-journey{background:radial-gradient(ellipse at 14% 64%,rgba(196,150,105,.2),transparent 32%),radial-gradient(ellipse at 85% 4%,rgba(107,79,56,.3),transparent 30%),linear-gradient(145deg,#2C211B,#3E2C21 58%,#6B4F38);color:#FAF7F2}
+.coffee-journey:before{opacity:.08}.coffee-journey__header h2 em{color:#D8B18D}
+.journey-scene:before{opacity:.8}.journey-artwork{border-color:rgba(231,221,210,.2)}
+.manifesto{background:#2C211B;color:#FAF7F2}.manifesto:before{background:radial-gradient(ellipse at 72% 54%,rgba(196,150,105,.22),transparent 38%),radial-gradient(ellipse at 80% 10%,rgba(231,221,210,.07),transparent 38%),repeating-linear-gradient(130deg,transparent 0 70px,rgba(245,240,224,.018) 71px 72px)}
+.manifesto h2 em{color:#D8B18D}.manifesto__side b{color:rgba(196,150,105,.66)}
+.visit{background:linear-gradient(180deg,#E7DDD2 0%,#FAF7F2 38%,#FAF7F2 100%)}
+.visit__lead,.visit-card__details span{color:#75675C}.button--green{background:#6B4F38;color:#FAF7F2}.button--green span{color:#E7DDD2}
+.visit-card{background:#E7DDD2}.visit-map{background:#D8C6B4}.visit-map__grid{background-image:linear-gradient(35deg,transparent 47%,rgba(250,247,242,.9) 48% 51%,transparent 52%),linear-gradient(145deg,transparent 45%,rgba(250,247,242,.95) 46% 52%,transparent 53%),linear-gradient(90deg,transparent 49%,rgba(250,247,242,.75) 50% 52%,transparent 53%),linear-gradient(rgba(107,79,56,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(107,79,56,.13) 1px,transparent 1px)}
+.map-label{color:#6B4F38}.map-pin{background:#2C211B;color:#FAF7F2}.map-name{color:#2C211B}.visit-card__details strong{color:#2C211B}
+.closing{background:#E7DDD2}.closing p{color:#2C211B}.closing em{color:#9A6E48}.closing>a{border-color:rgba(44,33,27,.45)}
+.footer{background:#2C211B;color:rgba(250,247,242,.72)}.brand--footer .brand__mark{border-color:rgba(250,247,242,.65);color:#FAF7F2}.brand--footer .brand__word{color:#FAF7F2}
+.drink-viewer{background:rgba(44,33,27,.72)}.drink-viewer__panel{background:#FAF7F2;color:#2C211B}.drink-viewer__close{color:#2C211B;border-color:rgba(44,33,27,.2)}
+@media(max-width:640px){.hero-art__photo{inset:5%;width:90%;height:90%}.menu-art{height:clamp(138px,43vw,180px)}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.menu-art>img{transition:none}}
+
+/* Final hero and promotion photography polish */
+.hero h1{max-width:520px;font-size:clamp(49px,5.9vw,84px);line-height:.96;letter-spacing:-.06em}
+.hero-art{background:radial-gradient(ellipse at 50% 47%,rgba(196,150,105,.3) 0%,rgba(196,150,105,.17) 23%,transparent 64%),radial-gradient(ellipse at 49% 68%,rgba(107,79,56,.16),transparent 55%),linear-gradient(145deg,rgba(231,221,210,.32),rgba(250,247,242,.02))}
+.hero-art__photo{opacity:.27;filter:sepia(.3) saturate(.74) contrast(.98)}
+.hero-art__halo{width:min(39vw,460px);background:radial-gradient(circle at 48% 46%,rgba(255,235,208,.42),rgba(196,150,105,.2) 28%,rgba(107,79,56,.08) 49%,transparent 72%);filter:blur(3px)}
+.hero-art__orbit--one{border-color:rgba(154,110,72,.25)}.hero-art__orbit--two{border-color:rgba(107,79,56,.15)}
+.offer__photo-frame{position:absolute;z-index:0;right:9%;top:50%;width:clamp(84px,22%,250px);height:72%;overflow:hidden;border:1px solid rgba(107,79,56,.22);border-radius:3px;box-shadow:0 20px 48px rgba(44,33,27,.18);transform:translateY(-50%)}
+.offer__photo-frame img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.88) sepia(.06)}
+.offer__main>div:first-child{position:relative;z-index:1;max-width:54%}
+.offer-card__photo,.offer-card__photo-set{position:absolute;z-index:0;right:8%;top:50%;width:clamp(88px,27%,240px);height:68%;overflow:hidden;border:1px solid rgba(107,79,56,.22);border-radius:3px;box-shadow:0 20px 48px rgba(44,33,27,.16);transform:translateY(-50%)}
+.offer-card__photo{object-fit:cover;filter:saturate(.86) sepia(.06)}
+.offer-card__photo-set{display:flex;gap:4px}.offer-card__photo-set img{display:block;width:calc(50% - 2px);height:100%;object-fit:cover;filter:saturate(.86) sepia(.05)}
+.offer-card__index{z-index:1}.offer-card h3,.offer-card p,.offer-card__tag{max-width:58%}
+.menu-art--bakery .menu-art__plate,.menu-art--bakery .menu-art__slice,.menu-art--bakery .menu-art__glaze,.menu-art--bakery .menu-art__berry{display:none}
+/* Pour animation: start at the portafilter, fill once, then hold the finished cup. */
+.journey-artwork--brew{background:radial-gradient(ellipse at 56% 68%,rgba(196,150,105,.2),transparent 44%),radial-gradient(ellipse at 53% 34%,rgba(255,226,183,.13),transparent 35%),linear-gradient(145deg,rgba(245,239,214,.08),rgba(5,18,13,.24))}
+.brew-machine{left:40%;top:12%;width:32%;height:38%}
+.brew-cup{left:39%;bottom:15%;width:34%;height:28%}
+.brew-cup b{height:0;background:linear-gradient(90deg,#8c452c,#3a2119);animation:cup-fill 3.6s cubic-bezier(.18,.72,.28,1) 1 both paused}
+.brew-stream{left:55.1%;top:57%;width:3px;height:0;border-radius:4px;background:linear-gradient(90deg,#71391f,#c77b49 50%,#71391f);box-shadow:0 0 9px rgba(225,161,96,.68);animation:coffee-pour 3.6s ease-in-out 1 both paused}
+.brew-drop{left:calc(55.1% - 2px);top:60%;width:4px;height:7px;animation:drop-fall 3.6s ease-in 1 both paused}
+.brew-drop--two{animation-delay:.18s}
+.brew-steam{left:52%;bottom:50%;animation:brew-steam-rise 3.6s ease-out 1 both paused}
+.brew-steam--two{left:59%;animation-delay:.12s}
+@keyframes coffee-pour{0%,16%{height:0;opacity:0}28%{height:9%;opacity:1}78%{height:9%;opacity:1}100%{height:9%;opacity:0}}
+@keyframes cup-fill{0%,18%{height:0}80%,100%{height:63%}}
+@keyframes drop-fall{0%,27%{translate:0 -8px;opacity:0}34%{opacity:1}58%{translate:0 30px;opacity:.92}70%,100%{translate:0 40px;opacity:0}}
+@keyframes brew-steam-rise{0%,70%{translate:0 8px;opacity:0}82%{opacity:.46}100%{translate:3px -15px;opacity:.28}}
+@media(max-width:640px){.hero h1{font-size:clamp(48px,12.4vw,62px);line-height:.99}.hero-art__halo{width:min(88vw,360px)}.offer__main>div:first-child{max-width:52%}.offer__photo-frame{right:6%;width:27%;height:62%}.offer-card__photo,.offer-card__photo-set{right:7%;width:27%;height:64%}.offer-card h3,.offer-card p,.offer-card__tag{max-width:58%}.journey-artwork--brew .brew-machine{left:40%;width:34%}.journey-artwork--brew .brew-cup{left:39%;width:34%}}
+@media(prefers-reduced-motion:reduce){.brew-stream,.brew-drop,.brew-steam{animation:none!important}.brew-cup b{height:63%!important}}
+
+/* Espresso hero: layered roast tones keep the cup and copy clear. */
+.hero{background:radial-gradient(ellipse at 78% 18%,rgba(196,150,105,.3),transparent 30%),radial-gradient(ellipse at 72% 78%,rgba(122,76,48,.3),transparent 39%),radial-gradient(ellipse at 15% 50%,rgba(92,62,47,.3),transparent 43%),linear-gradient(118deg,#2c211b 0%,#3b2920 46%,#4a3123 76%,#2c211b 100%);color:#faf7f2}
+.hero:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.14;background-image:radial-gradient(rgba(242,218,188,.42) .5px,transparent .8px),linear-gradient(125deg,transparent 28%,rgba(233,195,152,.06) 57%,transparent 78%);background-size:8px 8px,100% 100%;mask-image:linear-gradient(90deg,transparent 4%,#000 85%)}
+.hero:after{background:radial-gradient(ellipse at 77% 48%,rgba(196,150,105,.2),transparent 40%),radial-gradient(ellipse at 88% 78%,rgba(176,111,69,.17),transparent 33%),linear-gradient(110deg,transparent 54%,rgba(255,230,197,.045));z-index:-1}
+.hero h1,.hero h1 em{color:#faf7f2}.hero h1 em{color:#d5a674}
+.hero .eyebrow,.hero__lead,.hero__foot,.scroll-note{color:rgba(250,247,242,.76)}
+.hero .eyebrow i{background:#d5a674}.hero__lead{color:rgba(250,247,242,.76)}
+.hero__foot{color:rgba(250,247,242,.54)}
+.hero-art{background:radial-gradient(ellipse at 50% 45%,rgba(196,150,105,.26),rgba(92,62,47,.18) 30%,transparent 66%),radial-gradient(ellipse at 51% 76%,rgba(210,160,111,.13),transparent 52%),linear-gradient(145deg,rgba(250,247,242,.025),rgba(17,11,8,.12))}
+.hero-art__photo{opacity:.22;mix-blend-mode:screen;filter:sepia(.22) saturate(.78) contrast(1.02)}
+.hero-art__halo{background:radial-gradient(circle at 46% 40%,rgba(255,228,190,.34),rgba(196,150,105,.2) 28%,rgba(107,79,56,.12) 49%,transparent 73%);filter:blur(4px)}
+.hero-art__orbit--one{border-color:rgba(232,193,147,.36);box-shadow:0 0 28px rgba(196,150,105,.1)}
+.hero-art__orbit--two{border-color:rgba(250,247,242,.2)}
+.hero-art__details .bean{background:linear-gradient(115deg,#c9945d,#75462d 52%,#321f18);box-shadow:inset 5px 0 9px rgba(255,230,182,.3),0 12px 25px rgba(0,0,0,.3)}
+.hero-art__details .bean:after{background:rgba(255,234,195,.56)}
+.hero-steam{border-top-color:rgba(255,230,197,.5);border-right-color:rgba(255,230,197,.42)}
+.hero-spark{background:#f1d2a7;box-shadow:0 0 12px 3px rgba(230,177,119,.42)}
+.hero__actions{align-items:center;gap:14px}
+.hero__actions>.button,.hero__actions>.text-link{min-height:48px;box-sizing:border-box}
+.hero__actions>.button--lime{background:#f1e4d4;color:#2c211b;box-shadow:0 8px 24px rgba(17,11,8,.18)}
+.hero__actions>.button--lime:hover{background:#fff8ef}
+.hero__actions>.text-link{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;border:1px solid rgba(247,214,178,.48);background:linear-gradient(135deg,#dfb382,#c28a59);color:#2c211b;font-size:10px;font-weight:700;box-shadow:0 8px 26px rgba(17,11,8,.24),0 0 26px rgba(196,150,105,.16);transition:transform .22s ease,background .22s ease,box-shadow .22s ease,border-color .22s ease}
+.hero__actions>.text-link:hover{transform:translateY(-2px);background:linear-gradient(135deg,#f0c99a,#d6a06b);border-color:rgba(255,235,209,.78);box-shadow:0 12px 30px rgba(17,11,8,.3),0 0 34px rgba(196,150,105,.26)}
+.hero__actions>.text-link:focus-visible,.hero__actions>.button:focus-visible{outline:2px solid #faf7f2;outline-offset:4px}
+.hero__actions>.text-link b{margin-left:2px;color:#3b2920;transition:transform .22s ease}
+.hero__actions>.text-link:hover b{transform:translateY(2px)}
+@media(max-width:640px){.hero{background:radial-gradient(ellipse at 73% 72%,rgba(196,150,105,.28),transparent 35%),radial-gradient(ellipse at 25% 52%,rgba(92,62,47,.28),transparent 42%),linear-gradient(145deg,#2c211b 0%,#3b2920 58%,#4a3123 100%)}.hero__actions{gap:10px}.hero__actions>.button,.hero__actions>.text-link{min-height:46px;padding-left:13px;padding-right:13px}.hero__actions>.text-link{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.hero__actions>.text-link,.hero__actions>.text-link b{transition:none!important}}
+
+/* Let the cup sit in soft studio light without visible graphic frames. */
+.hero-art{background:transparent}
+.hero-art__photo,.hero-art__orbit{display:none}
+.hero-art__halo{width:min(82%,390px);height:min(88%,380px);aspect-ratio:auto;border-radius:50%;background:radial-gradient(ellipse at 49% 45%,rgba(239,190,135,.24) 0%,rgba(196,150,105,.19) 24%,rgba(141,91,57,.1) 48%,transparent 74%),radial-gradient(ellipse at 61% 57%,rgba(213,153,99,.13) 0%,rgba(196,150,105,.06) 34%,transparent 65%),radial-gradient(ellipse at 38% 40%,rgba(250,225,192,.1) 0%,transparent 53%);filter:blur(28px)}
+.hero-art__halo:after{content:none;animation:none}
+@media(max-width:640px){.hero-art__halo{width:min(88%,330px);height:min(88%,285px);filter:blur(24px)}}
+.model-decor__item--bubble{filter:drop-shadow(0 3px 8px rgba(20,12,8,.22))}
+.model-decor__item--bubble:nth-child(5){left:3%;top:46%;width:20px;height:20px;opacity:.68;animation-delay:-2.7s}
+.model-decor__item--bubble:nth-child(6){right:3%;top:64%;width:16px;height:16px;opacity:.5;animation-delay:-4.5s}
+.model-decor[data-drink] .model-decor__item--bubble i{width:12px;height:12px;border:1px solid rgba(255,231,201,.48);border-radius:50%;background:radial-gradient(circle at 32% 27%,rgba(255,246,227,.92) 0%,rgba(241,201,155,.66) 18%,rgba(196,139,92,.26) 49%,rgba(107,67,44,.12) 76%,transparent 100%);box-shadow:inset 1px 1px 3px rgba(255,248,232,.55),0 0 9px rgba(227,173,120,.2)}
+.model-decor[data-drink] .model-decor__item--bubble:nth-child(6) i{width:8px;height:8px}
+.model-decor[data-drink] .model-decor__item--bubble i:after{content:none}
+@media(max-width:640px){.model-decor__item--bubble:nth-child(5){width:18px;height:18px}.model-decor__item--bubble:nth-child(6){width:14px;height:14px}}

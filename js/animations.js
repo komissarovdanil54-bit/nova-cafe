@@ -11,6 +11,7 @@ export function initAnimations(sceneApi) {
   const animateOffer = (event) => {
     const slide = offerSlides[event.detail?.index]
     if (!slide) return
+    gsap.set(slide, { autoAlpha: 1, y: 0 })
     const targets = slide.querySelectorAll('.offer__eyebrow, .offer__number, .offer__stamp, .offer__main h3, .offer__copy, .offer__foot, .offer-card__index, .offer-card h3, .offer-card p, .offer-card__tag')
     gsap.fromTo(targets, { autoAlpha: 0.35, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.42, stagger: 0.035, ease: 'power2.out', overwrite: true })
   }
@@ -54,10 +55,6 @@ export function initAnimations(sceneApi) {
     gsap.from('.offer--featured', {
       autoAlpha: 0, y: 24, duration: 0.7, ease: 'power2.out',
       scrollTrigger: { trigger: '.offer--featured', start: 'top 84%', once: true },
-    })
-    gsap.from('.offer-card', {
-      autoAlpha: 0, y: 20, duration: 0.56, stagger: 0.1, ease: 'power2.out',
-      scrollTrigger: { trigger: '.offers__grid', start: 'top 84%', once: true },
     })
     gsap.from('.coffee-journey__header > *', {
       autoAlpha: 0, y: 18, duration: 0.58, stagger: 0.09, ease: 'power2.out',
