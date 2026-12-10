@@ -1,4 +1,6 @@
-import { ACESFilmicToneMapping, CanvasTexture, DirectionalLight, EquirectangularReflectionMapping, Group, HemisphereLight, MathUtils, Mesh, MeshBasicMaterial, OrthographicCamera, PlaneGeometry, PointLight, Scene, SRGBColorSpace, Timer, WebGLRenderer } from 'three'
+import { ACESFilmicToneMapping, Box3, CanvasTexture, DirectionalLight, EquirectangularReflectionMapping, Group, HemisphereLight, MathUtils, Mesh, MeshBasicMaterial, OrthographicCamera, PlaneGeometry, PointLight, Scene, SRGBColorSpace, Timer, Vector3, WebGLRenderer } from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import brandCupUrl from '../assets/models/nova-coffee-cup-v3.glb?url'
 import { createBrandCup, createCake, createCup, createSmoothie, getDrinkLabel } from './cup.js'
 
 const DRINK_IDS = ['espresso', 'flatWhite', 'seasonalLatte', 'cake', 'matcha', 'cocoa', 'berrySmoothie']
@@ -139,11 +141,58 @@ export function initScene() {
   const brandRoot = new Group()
   brandRoot.position.y = 0.12
   scene.add(brandRoot)
-  const brandCup = createBrandCup(window.innerWidth < 640 ? 48 : 64)
+  let brandCup = createBrandCup(window.innerWidth < 640 ? 48 : 64)
   brandCup.position.y = 0.035
   brandCup.rotation.y = -0.16
   brandCup.scale.setScalar(1.18)
   brandRoot.add(brandCup)
+  let brandScale = 1.18
+  let brandYaw = -0.16
+
+  // Keep the procedural cup as a resilient fallback while the supplied GLB loads.
+  new GLTFLoader().load(brandCupUrl, (gltf) => {
+    const source = gltf.scene
+    source.updateMatrixWorld(true)
+    const bounds = new Box3().setFromObject(source)
+    const dimensions = bounds.getSize(new Vector3())
+    if (bounds.isEmpty() || dimensions.y <= 0) {
+      console.error('Новая модель чашки NOVA не содержит видимой геометрии.')
+      return
+    }
+
+    const steam = brandCup.userData.steam
+    const cremaMotion = brandCup.userData.cremaMotion
+    brandCup.remove(steam, cremaMotion)
+    disposeObject(brandCup)
+
+    const normalization = 1.2 / dimensions.y
+    source.scale.setScalar(normalization)
+    source.position.set(
+      -(bounds.min.x + bounds.max.x) * 0.5 * normalization,
+      -bounds.min.y * normalization,
+      -(bounds.min.z + bounds.max.z) * 0.5 * normalization,
+    )
+
+    const replacement = new Group()
+    replacement.name = 'NOVA supplied hero cup v3'
+    replacement.position.y = 0.035
+    replacement.scale.setScalar(1.18)
+    replacement.userData.steam = steam
+    replacement.userData.cremaMotion = cremaMotion
+    replacement.add(source)
+    if (steam) replacement.add(steam)
+    if (cremaMotion) replacement.add(cremaMotion)
+
+    brandRoot.remove(brandCup)
+    brandCup = replacement
+    brandScale = 1.18
+    // The supplied model's handle sits on its rear Z axis; turn it into view.
+    brandYaw = -Math.PI / 2
+    brandRoot.add(brandCup)
+    requestRender()
+  }, undefined, (error) => {
+    console.error('Не удалось загрузить новую чашку NOVA:', error)
+  })
 
   const modelRoot = new Group()
   modelRoot.position.y = 0.12
@@ -288,9 +337,9 @@ export function initScene() {
     activeRoot.position.y = 0.12 + scrollProgress * 0.04
     if (activeModel) {
       scaleIn = reduceMotion ? 1 : scaleIn + (1 - scaleIn) * 0.055
-      activeModel.scale.setScalar((isBrandCup ? 1.18 : baseScale) * scaleIn)
+      activeModel.scale.setScalar((isBrandCup ? brandScale : baseScale) * scaleIn)
       const autoMotion = reduceMotion ? 0 : 1
-      activeModel.rotation.y = Math.sin(time * (isBrandCup ? 0.3 : 0.38)) * (isBrandCup ? 0.045 : 0.3) * autoMotion + currentPointer.x * (isBrandCup ? 0.2 : 0.62) + currentDrag.yaw
+      activeModel.rotation.y = (isBrandCup ? brandYaw : 0) + Math.sin(time * (isBrandCup ? 0.3 : 0.38)) * (isBrandCup ? 0.045 : 0.3) * autoMotion + currentPointer.x * (isBrandCup ? 0.2 : 0.62) + currentDrag.yaw
       activeModel.rotation.x = currentPointer.y * (isBrandCup ? 0.11 : 0.34) + currentDrag.pitch
       activeModel.rotation.z = -currentPointer.x * (isBrandCup ? 0.045 : 0.2)
       activeModel.position.x = currentPointer.x * (isBrandCup ? 0.055 : 0.16)
