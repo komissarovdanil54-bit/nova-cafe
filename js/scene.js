@@ -67,6 +67,7 @@ function disposeObject(object) {
 export function initScene() {
   const host = document.querySelector('#cup-stage')
   if (!host) return { setDrink: () => {} }
+  const loadingStatus = host.querySelector('#cup-loading')
 
   const decorLayer = host.querySelector('.model-decor')
   let decorTimer = 0
@@ -94,7 +95,11 @@ export function initScene() {
   try {
     renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
   } catch {
-    host.classList.add('cup-stage--fallback')
+    host.classList.add('cup-stage--fallback', 'cup-stage--unavailable')
+    if (loadingStatus) {
+      loadingStatus.textContent = '3D-модель временно недоступна'
+      loadingStatus.classList.add('cup-loading--error')
+    }
     const setDrink = (drinkId) => {
       if (!DRINK_IDS.includes(drinkId)) return false
       host.classList.toggle('cup-stage--cake', drinkId === 'cake')
@@ -140,6 +145,7 @@ export function initScene() {
 
   const brandRoot = new Group()
   brandRoot.position.y = 0.12
+  brandRoot.visible = false
   scene.add(brandRoot)
   let brandCup = createBrandCup(window.innerWidth < 640 ? 48 : 64)
   brandCup.position.y = 0.035
@@ -148,8 +154,9 @@ export function initScene() {
   brandRoot.add(brandCup)
   let brandScale = 1.18
   let brandYaw = -0.16
+  let brandCupReady = false
 
-  // Keep the procedural cup as a resilient fallback while the supplied GLB loads.
+  // Keep the old cup hidden; only the supplied GLB is ever shown on the homepage.
   new GLTFLoader().load(brandCupUrl, (gltf) => {
     const source = gltf.scene
     source.updateMatrixWorld(true)
@@ -188,10 +195,19 @@ export function initScene() {
     brandScale = 1.18
     // The supplied model's handle sits on its rear Z axis; turn it into view.
     brandYaw = -Math.PI / 2
+    brandCupReady = true
+    brandRoot.visible = isBrandCup
+    host.classList.remove('cup-stage--loading', 'cup-stage--unavailable')
+    loadingStatus?.remove()
     brandRoot.add(brandCup)
     requestRender()
   }, undefined, (error) => {
     console.error('Не удалось загрузить новую чашку NOVA:', error)
+    if (loadingStatus) {
+      loadingStatus.textContent = 'Не удалось загрузить чашку NOVA'
+      loadingStatus.classList.add('cup-loading--error')
+      loadingStatus.hidden = !isBrandCup
+    }
   })
 
   const modelRoot = new Group()
@@ -214,6 +230,7 @@ export function initScene() {
     activeDrink = drinkId
     isBrandCup = false
     brandRoot.visible = false
+    if (loadingStatus) loadingStatus.hidden = true
     modelRoot.visible = true
     setDecor(drinkId, immediateDecor)
     host.classList.toggle('cup-stage--cake', drinkId === 'cake')
@@ -236,9 +253,10 @@ export function initScene() {
   }
   const showBrandCup = () => {
     isBrandCup = true
-    brandRoot.visible = true
+    brandRoot.visible = brandCupReady
     modelRoot.visible = false
     scaleIn = 1
+    if (loadingStatus) loadingStatus.hidden = brandCupReady
     setDecor('flatWhite', true)
     host.classList.remove('cup-stage--cake', 'cup-stage--smoothie')
     renderer.domElement.setAttribute('aria-label', 'Интерактивная 3D-модель: фирменная чашка NOVA')

@@ -8,7 +8,13 @@ document.addEventListener('DOMContentLoaded', () => {
     .then(({ initScene }) => initScene())
     .catch((error) => {
       console.error('Не удалось загрузить 3D-сцену:', error)
-      document.querySelector('#cup-stage')?.classList.add('cup-stage--fallback')
+      const stage = document.querySelector('#cup-stage')
+      const status = document.querySelector('#cup-loading')
+      stage?.classList.add('cup-stage--fallback', 'cup-stage--unavailable')
+      if (status) {
+        status.textContent = '3D-модель временно недоступна'
+        status.classList.add('cup-loading--error')
+      }
       return null
     })
   Promise.all([sceneReady, import('./animations.js')])

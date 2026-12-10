@@ -33,7 +33,7 @@ export function initAnimations(sceneApi) {
       .from('.hero__copy .eyebrow', { autoAlpha: 0, y: 10, duration: 0.45 }, '-=0.16')
       .from('.hero h1', { autoAlpha: 0, y: 22, duration: 0.68, ease: 'power3.out' }, '-=0.12')
       .from('.hero__lead', { autoAlpha: 0, y: 10, duration: 0.42 }, '-=0.28')
-      .from('.hero__actions > *', { autoAlpha: 0, y: 10, duration: 0.4, stagger: 0.08 }, '-=0.2')
+      .from('.hero__actions > *', { autoAlpha: 0, duration: 0.4, stagger: 0.08 }, '-=0.2')
       .from('.hero-art__halo, .hero-art__orbit', { autoAlpha: 0, scale: 0.96, duration: 0.7, stagger: 0.1 }, '-=0.52')
 
     if (sceneApi?.modelRoot) {
@@ -109,11 +109,6 @@ export function initAnimations(sceneApi) {
       onToggle: (self) => document.querySelector('.coffee-journey')?.classList.toggle('is-art-active', self.isActive),
     })
 
-    gsap.utils.toArray('.button, .menu-select, .header-cta, .drink-viewer__close').forEach((element) => {
-      const moveY = gsap.quickTo(element, 'y', { duration: 0.2, ease: 'power2.out' })
-      element.addEventListener('mouseenter', () => moveY(-2))
-      element.addEventListener('mouseleave', () => moveY(0))
-    })
   }, document.body)
 
   ScrollTrigger.refresh()
