@@ -211,22 +211,6 @@ export function createBrandCup(segments = 64) {
   cup.add(cremaMotion)
   cup.userData.cremaMotion = cremaMotion
 
-  const steam = new Group()
-  steam.name = 'coffee-steam'
-  const steamMaterial = new MeshBasicMaterial({ color: 0xf3f0e5, transparent: true, opacity: 0.2, depthWrite: false, toneMapped: false })
-  for (const [index, x] of [-0.12, 0, 0.12].entries()) {
-    const curve = new CatmullRomCurve3([
-      new Vector3(x, 1.18, 0.62),
-      new Vector3(x - 0.025, 1.28, 0.62),
-      new Vector3(x + (index === 1 ? 0.035 : -0.015), 1.38, 0.62),
-      new Vector3(x - 0.01, 1.49, 0.62),
-    ])
-    const wisp = new Mesh(new TubeGeometry(curve, 18, 0.008, 5, false), steamMaterial.clone())
-    wisp.name = `coffee-steam-${index + 1}`
-    steam.add(wisp)
-  }
-  cup.add(steam)
-  cup.userData.steam = steam
   cup.userData.ownedTextures = [markTexture]
   return cup
 }

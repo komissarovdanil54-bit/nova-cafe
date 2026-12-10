@@ -167,9 +167,8 @@ export function initScene() {
       return
     }
 
-    const steam = brandCup.userData.steam
     const cremaMotion = brandCup.userData.cremaMotion
-    brandCup.remove(steam, cremaMotion)
+    brandCup.remove(cremaMotion)
     disposeObject(brandCup)
 
     const normalization = 1.2 / dimensions.y
@@ -184,10 +183,8 @@ export function initScene() {
     replacement.name = 'NOVA supplied hero cup v3'
     replacement.position.y = 0.035
     replacement.scale.setScalar(1.18)
-    replacement.userData.steam = steam
     replacement.userData.cremaMotion = cremaMotion
     replacement.add(source)
-    if (steam) replacement.add(steam)
     if (cremaMotion) replacement.add(cremaMotion)
 
     brandRoot.remove(brandCup)
@@ -365,12 +362,6 @@ export function initScene() {
       if (isBrandCup) {
         if (activeModel.userData.latteArt && !reduceMotion) activeModel.userData.latteArt.rotation.y = Math.sin(time * 0.35) * 0.018
         if (activeModel.userData.cremaMotion && !reduceMotion) activeModel.userData.cremaMotion.rotation.y = Math.sin(time * 0.24) * 0.055
-        activeModel.userData.steam?.children.forEach((wisp, index) => {
-          if (reduceMotion) return
-          const phase = (time * 0.13 + index / 3) % 1
-          wisp.position.y = phase * 0.12
-          wisp.material.opacity = Math.sin(phase * Math.PI) * 0.34
-        })
       }
     }
     renderer.render(scene, camera)
